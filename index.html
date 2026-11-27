@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Man</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="soft" x="-30%" y="-50%" width="160%" height="200%">
+          <feGaussianBlur stdDeviation="4" />
+        </filter>
+        <symbol id="cloud-shape" viewBox="0 0 300 120">
+          <g fill="currentColor" filter="url(#soft)">
+            <circle cx="88" cy="74" r="38" />
+            <circle cx="148" cy="52" r="54" />
+            <circle cx="214" cy="72" r="40" />
+            <rect x="52" y="72" width="200" height="38" rx="19" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="stage">
+      <div id="world">
+        <div id="sky"></div>
+        <div id="stars"></div>
+        <div id="sun"></div>
+        <div id="rays"></div>
+        <div id="flare"></div>
+        <div id="clouds"></div>
+
+        <div id="hills">
+          <div class="band far" id="band-far">
+            <svg viewBox="0 0 800 220" preserveAspectRatio="none">
+              <path
+                d="M0 150 Q100 80 200 130 T400 130 T600 112 T800 150 V220 H0Z" />
+            </svg>
+            <svg viewBox="0 0 800 220" preserveAspectRatio="none">
+              <path
+                d="M0 150 Q100 80 200 130 T400 130 T600 112 T800 150 V220 H0Z" />
+            </svg>
+          </div>
+          <div class="band near" id="band-near">
+            <svg viewBox="0 0 800 220" preserveAspectRatio="none">
+              <path d="M0 170 Q140 120 260 160 T520 150 T800 170 V220 H0Z" />
+            </svg>
+            <svg viewBox="0 0 800 220" preserveAspectRatio="none">
+              <path d="M0 170 Q140 120 260 160 T520 150 T800 170 V220 H0Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="platform">
+          <svg viewBox="0 0 300 120"><use href="#cloud-shape" /></svg>
+        </div>
+
+        <div id="plane">
+          <svg
+            id="plane-svg"
+            viewBox="0 0 420 170"
+            role="img"
+            aria-label="Weather Man's jet">
+            <defs>
+              <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="0.4" stop-color="#d5dee9" />
+                <stop offset="0.75" stop-color="#8c9db3" />
+                <stop offset="1" stop-color="#55657d" />
+              </linearGradient>
+              <linearGradient id="canopy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eaf8ff" />
+                <stop offset="0.45" stop-color="#5aa6e0" />
+                <stop offset="1" stop-color="#143a66" />
+              </linearGradient>
+            </defs>
+            <ellipse id="glow" cx="12" cy="86" rx="22" ry="10" fill="#ffb347" />
+            <path
+              d="M220 78 L168 18 L192 16 L268 70Z"
+              fill="#7d8ea6"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <path
+              d="M84 80 L46 18 L72 18 L122 80Z"
+              fill="#e63946"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <path
+              d="M96 96 L50 132 L70 136 L120 104Z"
+              fill="#c4cfdc"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <path
+              d="M34 86 Q34 64 84 62 L300 60 Q356 62 402 84 Q356 106 300 108 L84 110 Q34 108 34 86Z"
+              fill="url(#metal)"
+              stroke="#1d2b44"
+              stroke-width="2.5" />
+            <path
+              d="M206 102 L126 156 L158 160 L292 108Z"
+              fill="#a9b8cb"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <path
+              d="M92 92 L330 90"
+              stroke="#e63946"
+              stroke-width="5"
+              stroke-linecap="round" />
+            <path
+              d="M80 72 Q220 62 360 74"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity="0.75" />
+            <path
+              id="cockpit"
+              d="M262 64 Q286 38 318 48 L338 66 L266 70Z"
+              fill="url(#canopy)"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <circle
+              cx="168"
+              cy="84"
+              r="14"
+              fill="#ffd166"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <path
+              d="M172 74 L163 86 L170 86 L165 96 L176 82 L169 82Z"
+              fill="#e63946" />
+            <ellipse
+              cx="38"
+              cy="86"
+              rx="9"
+              ry="16"
+              fill="#2b3442"
+              stroke="#1d2b44"
+              stroke-width="2" />
+            <circle id="nozzle" cx="14" cy="86" r="3" fill="none" />
+          </svg>
+        </div>
+
+        <div id="wm-x">
+          <div id="bubble"></div>
+          <div id="wm-y">
+            <svg
+              id="wm"
+              viewBox="0 0 220 340"
+              role="img"
+              aria-label="Weather Man">
+              <defs>
+                <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4b8df0" />
+                  <stop offset="1" stop-color="#153a78" />
+                </linearGradient>
+                <linearGradient id="capeG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff6b6b" />
+                  <stop offset="1" stop-color="#7d0a14" />
+                </linearGradient>
+                <radialGradient id="skin" cx="0.4" cy="0.35" r="0.75">
+                  <stop offset="0" stop-color="#ffd7b8" />
+                  <stop offset="1" stop-color="#e09a70" />
+                </radialGradient>
+              </defs>
+              <ellipse
+                cx="110"
+                cy="334"
+                rx="58"
+                ry="7"
+                fill="rgba(0,0,0,0.25)" />
+              <g id="hips">
+                <path
+                  id="cape"
+                  d="M74 124 L146 124 L186 326 Q110 346 34 326 Z"
+                  fill="url(#capeG)"
+                  stroke="#4a050c"
+                  stroke-width="2" />
+                <path
+                  d="M92 194 L86 300"
+                  stroke="#1d4590"
+                  stroke-width="26"
+                  stroke-linecap="round" />
+                <path
+                  d="M128 194 L134 300"
+                  stroke="#1d4590"
+                  stroke-width="26"
+                  stroke-linecap="round" />
+                <path
+                  d="M68 296 Q84 288 100 296 L100 324 L64 324 Q60 306 68 296Z"
+                  fill="#1c1f26" />
+                <path
+                  d="M120 296 Q136 288 152 296 L156 324 L120 324Z"
+                  fill="#1c1f26" />
+                <g id="torso">
+                  <path
+                    d="M68 122 Q110 106 152 122 L146 194 Q110 206 74 194Z"
+                    fill="url(#suit)"
+                    stroke="#0c2550"
+                    stroke-width="2" />
+                  <rect
+                    x="74"
+                    y="184"
+                    width="72"
+                    height="12"
+                    rx="4"
+                    fill="#e63946"
+                    stroke="#0c2550"
+                    stroke-width="1.5" />
+                  <rect
+                    x="104"
+                    y="182"
+                    width="12"
+                    height="16"
+                    rx="2"
+                    fill="#ffd166"
+                    stroke="#0c2550"
+                    stroke-width="1.2" />
+                  <circle
+                    cx="110"
+                    cy="150"
+                    r="15"
+                    fill="#ffd166"
+                    stroke="#0c2550"
+                    stroke-width="2" />
+                  <path
+                    d="M101 143 L104 157 L110 147 L116 157 L119 143"
+                    fill="none"
+                    stroke="#e63946"
+                    stroke-width="3"
+                    stroke-linejoin="round" />
+                  <g id="armL">
+                    <line
+                      x1="76"
+                      y1="126"
+                      x2="54"
+                      y2="194"
+                      stroke="url(#suit)"
+                      stroke-width="20"
+                      stroke-linecap="round" />
+                    <circle cx="52" cy="202" r="10" fill="url(#skin)" />
+                  </g>
+                  <g id="armR">
+                    <line
+                      x1="144"
+                      y1="126"
+                      x2="166"
+                      y2="194"
+                      stroke="url(#suit)"
+                      stroke-width="20"
+                      stroke-linecap="round" />
+                    <circle cx="168" cy="202" r="10" fill="url(#skin)" />
+                  </g>
+                  <g id="head">
+                    <rect
+                      x="102"
+                      y="98"
+                      width="16"
+                      height="26"
+                      rx="6"
+                      fill="#e09a70" />
+                    <ellipse
+                      cx="110"
+                      cy="72"
+                      rx="27"
+                      ry="31"
+                      fill="url(#skin)"
+                      stroke="#8a4d2e"
+                      stroke-width="1.5" />
+                    <path
+                      d="M83 66 Q84 36 110 36 Q138 36 137 66 Q128 50 110 52 Q92 52 83 66Z"
+                      fill="#2b1d14" />
+                    <path
+                      d="M84 70 Q110 58 136 70 Q130 88 110 88 Q90 88 84 70Z"
+                      fill="#1d3557"
+                      stroke="#0a1a33"
+                      stroke-width="1" />
+                    <g id="eyes">
+                      <ellipse
+                        cx="101"
+                        cy="73"
+                        rx="4"
+                        ry="4.5"
+                        fill="#ffffff" />
+                      <circle cx="102" cy="73.5" r="2.2" fill="#0d1b2a" />
+                      <ellipse
+                        cx="119"
+                        cy="73"
+                        rx="4"
+                        ry="4.5"
+                        fill="#ffffff" />
+                      <circle cx="120" cy="73.5" r="2.2" fill="#0d1b2a" />
+                    </g>
+                    <circle
+                      cx="93"
+                      cy="84"
+                      r="4"
+                      fill="#ff7b7b"
+                      opacity="0.4" />
+                    <circle
+                      cx="127"
+                      cy="84"
+                      r="4"
+                      fill="#ff7b7b"
+                      opacity="0.4" />
+                    <ellipse
+                      id="mouth"
+                      cx="110"
+                      cy="96"
+                      rx="7"
+                      ry="3"
+                      fill="#6b2a1a" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="fog"></div>
+      <canvas id="fx"></canvas>
+      <div id="flash"></div>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+      <div id="letter-top"></div>
+      <div id="letter-bottom"></div>
+      <div id="title"><div class="word"></div></div>
+      <div id="banner"></div>
+      <div id="result"></div>
+    </div>
+
+    <form id="cityform">
+      <input
+        type="text"
+        id="userinput"
+        placeholder="Enter a city"
+        autocomplete="off" />
+      <button type="submit">Fly!</button>
+    </form>
+
+    <div id="hud">
+      <button id="mute" aria-label="Mute">🔊</button>
+      <button id="voice">Voice: Speech</button>
+      <button id="test">Test voice</button>
+    </div>
+
+    <div id="start">
+      <h1>Weather Man</h1>
+      <p>Turn your sound up, then tap to take off</p>
+      <button id="go">Tap to take off</button>
+    </div>
+
+    <p class="credit">
+      Weather data by
+      <a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a> (CC
+      BY 4.0). Place names from GeoNames.
+    </p>
+
+    <p class="credit">
+      Weather data by
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener"
+        >Open-Meteo.com</a
+      >
+      (CC BY 4.0). Place names from
+      <a href="https://www.geonames.org/" target="_blank" rel="noopener"
+        >GeoNames</a
+      >
+      (CC BY 4.0).
+    </p>
+
+    <script src="fx.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
